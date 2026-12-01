@@ -1,0 +1,110 @@
+{
+  "before": {
+    "format": "serpapi",
+    "context": {
+      "provider": "serpapi",
+      "engine": "google",
+      "query": "sample vehicle storage",
+      "market": "us",
+      "location": "Sarasota, Florida, United States",
+      "language": "en",
+      "device": "desktop",
+      "depth": 3
+    },
+    "observed_at": "2026-11-24T12:00:00Z",
+    "coverage": "complete",
+    "payload": {
+      "search_parameters": {
+        "engine": "google",
+        "q": "sample vehicle storage",
+        "device": "desktop",
+        "gl": "us",
+        "hl": "en",
+        "location": "Sarasota, Florida, United States"
+      },
+      "search_metadata": {
+        "status": "Success"
+      },
+      "organic_results": [
+        {
+          "position": 1,
+          "link": "https://search.example/a",
+          "title": "A"
+        },
+        {
+          "position": 2,
+          "link": "https://search.example/b",
+          "title": "B"
+        },
+        {
+          "position": 3,
+          "link": "https://search.example/c",
+          "title": "C"
+        }
+      ]
+    }
+  },
+  "after": {
+    "format": "serpapi",
+    "context": {
+      "provider": "serpapi",
+      "engine": "google",
+      "query": "sample vehicle storage",
+      "market": "us",
+      "location": "Sarasota, Florida, United States",
+      "language": "en",
+      "device": "desktop",
+      "depth": 3
+    },
+    "observed_at": "2026-11-25T12:00:00Z",
+    "coverage": "complete",
+    "payload": {
+      "search_parameters": {
+        "engine": "google",
+        "q": "sample vehicle storage",
+        "device": "desktop",
+        "gl": "us",
+        "hl": "en",
+        "location": "Sarasota, Florida, United States"
+      },
+      "search_metadata": {
+        "status": "Success"
+      },
+      "organic_results": [
+        {
+          "position": 1,
+          "link": "https://search.example/b",
+          "title": "B"
+        },
+        {
+          "position": 2,
+          "link": "https://search.example/a-v2",
+          "title": "A revision"
+        },
+        {
+          "position": 3,
+          "link": "https://search.example/c?utm_source=sample",
+          "title": "C"
+        }
+      ]
+    }
+  },
+  "feature_before": {
+    "state": "observed",
+    "links": [
+      "https://search.example/a"
+    ],
+    "related": [
+      "cargo storage"
+    ]
+  },
+  "feature_after": {
+    "state": "observed",
+    "links": [
+      "https://search.example/b"
+    ],
+    "questions": [
+      "What is a cargo panel?"
+    ]
+  }
+}

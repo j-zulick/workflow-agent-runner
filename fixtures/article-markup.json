@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://editorial.example/inspection#main",
+  "url": "https://editorial.example/inspection",
+  "headline": "An outdated vehicle inspection headline",
+  "description": "Example page for evidence review and JSON-LD.",
+  "datePublished": "2026-11-25T15:00:00.000Z",
+  "dateModified": "2026-11-25T15:00:00.000Z",
+  "author": {
+    "@type": "Organization",
+    "name": "Example Editorial",
+    "url": "https://editorial.example/about"
+  },
+  "image": [
+    "https://editorial.example/image.jpg"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://editorial.example/inspection"
+  }
+}
