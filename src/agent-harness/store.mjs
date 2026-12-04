@@ -11,6 +11,7 @@ import { digest, INPUT_LIMIT } from "./json.mjs";
 // A crash between the artifact and the ack leaves a written, unacknowledged artifact.
 // A retry with the same input acknowledges those exact bytes without rewriting them.
 // tmp/ only holds staging files; one left by an interrupted process is never read.
+// A corrupt binding or ack holds only its task (state_corrupt); a file-system error holds it as state_unavailable.
 
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const fileName = key => encodeURIComponent(key) + ".json";
@@ -39,6 +40,16 @@ async function createOnce(tmp, path, bytes) {
   }
 }
 
+// A binding or ack that does not parse to the expected digests (for example, an empty file) is corrupt.
+function record(bytes) {
+  try {
+    const value = JSON.parse(bytes);
+    return /^[0-9a-f]{64}$/.test(value?.input_sha256) && /^[0-9a-f]{64}$/.test(value?.artifact_sha256) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function openTaskStore(dir, { workflow, failpoint } = {}) {
   if (typeof dir !== "string" || !dir) throw new TypeError("Supply a state directory");
   if (failpoint !== undefined && typeof failpoint !== "function") throw new TypeError("Invalid failpoint");
@@ -53,9 +64,23 @@ export async function openTaskStore(dir, { workflow, failpoint } = {}) {
 
   // Returns a worker-shaped outcome plus `store` evidence of what this process wrote.
   async function settle({ key, role, input, runId, compute }) {
-    const p = paths(key);
-    const inputSha = digest({ role, input }, INPUT_LIMIT);
+    let inputSha;
+    try {
+      inputSha = digest({ role, input }, INPUT_LIMIT);
+    } catch {
+      // Not a JSON input (for example, a missing `input`): run it unsaved, exactly as without --state.
+      return compute();
+    }
     const evidence = { binding: false, artifact: false, ack: false };
+    try {
+      return await save({ key, role, inputSha, runId, compute, evidence });
+    } catch {
+      return { state: "held", reason: "state_unavailable", store: { action: "held", ...evidence } };
+    }
+  }
+
+  async function save({ key, role, inputSha, runId, compute, evidence }) {
+    const p = paths(key);
     const held = (reason, extra = {}) => ({ state: "held", reason, ...extra, store: { action: "held", ...evidence } });
 
     let binding = await readIf(p.binding);
@@ -67,12 +92,13 @@ export async function openTaskStore(dir, { workflow, failpoint } = {}) {
       computed = Buffer.from(JSON.stringify(result.output));
     }
     if (!binding) {
-      const record = { schema: "workflow-agent-task/1", workflow, task_id: key, role, input_sha256: inputSha,
+      const entry = { schema: "workflow-agent-task/1", workflow, task_id: key, role, input_sha256: inputSha,
         artifact_sha256: sha(computed), artifact_bytes: computed.length, written_by_run: runId };
-      evidence.binding = await createOnce(tmp, p.binding, json(record));
+      evidence.binding = await createOnce(tmp, p.binding, json(entry));
       binding = await readFile(p.binding);
     }
-    const bound = JSON.parse(binding);
+    const bound = record(binding);
+    if (!bound) return held("state_corrupt");
     if (bound.input_sha256 !== inputSha) {
       return held("task_conflict", { conflict: { task_id: key,
         recorded_input_sha256: bound.input_sha256, input_sha256: inputSha } });
@@ -95,7 +121,8 @@ export async function openTaskStore(dir, { workflow, failpoint } = {}) {
       action = "reused";
     }
     if (!evidence.ack) {
-      const acked = JSON.parse(ack ?? await readFile(p.ack));
+      const acked = record(ack ?? await readFile(p.ack));
+      if (!acked) return held("state_corrupt");
       if (acked.input_sha256 !== inputSha || acked.artifact_sha256 !== bound.artifact_sha256) {
         return held("artifact_mismatch");
       }

@@ -143,3 +143,53 @@ test("replaced artifact bytes are held whether or not they were acknowledged", a
   assert.ok(!(await files(pending.state, "acks")).includes("task-editorial.json"));
   assert.deepEqual(run.report.result.outcomes.slice(0, 2).map(outcome => outcome.status), ["supported", "review_required"]);
 });
+
+test("invalid or missing task input is held as invalid_input and nothing is saved for it", async () => {
+  const state = await stateDir();
+  const missing = structuredClone(demo);
+  delete missing.tasks[3].input;
+  const run = agent(state, [], missing);
+  assert.equal(run.status, 0);
+  assert.equal(run.report.status, "partial");
+  assert.deepEqual(run.report.trace.map(step => step.state), ["completed", "completed", "completed", "held"]);
+  assert.deepEqual(run.report.result.outcomes[3], {
+    id: "missing-page-title", tool: "structured-data", status: "held", reason: "invalid_input",
+  });
+  assert.equal(Object.hasOwn(run.report.trace[3], "store"), false);
+  const saved = completedIds.map(id => "task-" + id + ".json").sort();
+  for (const name of ["tasks", "artifacts", "acks"]) assert.deepEqual(await files(state, name), saved);
+
+  const allHeld = { tasks: [{ id: "a", tool: "structured-data", input: {} }, { id: "b", tool: "structured-data" }] };
+  const held = agent(state, [], allHeld);
+  assert.equal(held.status, 0);
+  assert.equal(held.report.status, "held");
+  assert.deepEqual(held.report.result.outcomes.map(outcome => outcome.reason), ["invalid_input", "invalid_input"]);
+  for (const name of ["tasks", "artifacts", "acks"]) assert.deepEqual(await files(state, name), saved);
+});
+
+test("a corrupt binding or acknowledgment holds only its task", async () => {
+  const state = await stateDir();
+  agent(state);
+  await writeFile(file(state, "tasks", "land-cruiser"), "");
+  await writeFile(file(state, "acks", "editorial"), "{\"task_id\":");
+  const run = agent(state);
+  assert.equal(run.status, 0);
+  assert.equal(run.report.status, "partial");
+  assert.deepEqual(run.report.result.outcomes.map(outcome => outcome.reason ?? outcome.status),
+    ["state_corrupt", "review_required", "state_corrupt", "invalid_input"]);
+  assert.equal(run.report.trace[1].store.action, "reused");
+  assert.equal((await readFile(file(state, "tasks", "land-cruiser"))).length, 0);
+});
+
+test("offline replay is re-checked on every run and never saved", async () => {
+  const state = await stateDir();
+  const input = { tasks: [demo.tasks[1]], offlineReplay: true };
+  for (let run = 0; run < 2; run++) {
+    const { report } = agent(state, [], input);
+    const replay = report.trace.find(step => step.id === "offline-replay");
+    assert.equal(replay.state, "completed");
+    assert.equal(Object.hasOwn(replay, "store"), false);
+    assert.equal(report.result.replay.summary.decisions, 20);
+  }
+  assert.deepEqual(await files(state, "artifacts"), ["task-article-audit.json"]);
+});

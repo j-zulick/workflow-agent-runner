@@ -47,8 +47,10 @@ Each task ID is bound to a digest of its tool and input and to the SHA-256 of th
 | Artifact and acknowledgment saved | `completed`, `store.action: "reused"`, nothing written |
 | Same task ID, edited input | `held`, reason `task_conflict` with both input digests; the previous record is kept |
 | Saved artifact bytes replaced | `held`, reason `artifact_mismatch`; no new acknowledgment |
+| Binding or acknowledgment file unreadable, such as empty after power loss | `held`, reason `state_corrupt`; the file is left for inspection |
+| State directory cannot be read or written | `held`, reason `state_unavailable` |
 
-Held tasks do not change their completed siblings. Tasks held by their own tool, such as the demo's `invalid_input`, are not saved and run again.
+Held tasks do not change their completed siblings. Tasks held by their own tool, such as the demo's `invalid_input` or a task with no `input`, are not saved and run again with the same result as without `--state`. The `offlineReplay` check is never saved and runs its ten fixture queries on every run. Staging files left in `tmp/` by an interrupted process are never read and can be deleted while no run is active.
 
 Replay an interruption between the artifact write and its acknowledgment:
 
@@ -57,7 +59,8 @@ state="$(mktemp -d)"
 npm run agent --silent -- --state "$state" --failpoint after-artifact-write:article-audit   # killed after the write; exit 137
 ls "$state/artifacts" "$state/acks"   # article-audit has an artifact and no acknowledgment
 npm run agent --silent -- --state "$state" | jq -c '[.status, [.trace[] | .store.action]]'
-# ["partial",["resumed","resumed","resumed",null]] (or "written" for tasks the interrupted run never reached)
+# ["partial",["resumed","resumed","resumed",null]]: article-audit (second) is always "resumed";
+# siblings show "written", "resumed" or "reused" depending on how far the killed run got
 ```
 
 `npm test` covers the interruption, two competing processes on one state directory, edited input and replaced bytes. MCP keeps its existing `run_workflow_batch` contract and does not save state.

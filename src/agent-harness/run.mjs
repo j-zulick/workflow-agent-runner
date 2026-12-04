@@ -79,7 +79,7 @@ export async function runWorkflow(workflow, request, options = {}) {
       await Promise.all(order.slice(offset, offset + WORKER_LIMIT).map(async id => {
         const task = byId.get(id);
         const compute = () => runWorker(task, signal, workerTimeoutMs);
-        const result = store
+        const result = store && task.key
           ? await store.settle({ key: task.key ?? task.id, role: task.role, input: task.input, runId, compute })
           : await compute();
         outcomes.set(id, result);

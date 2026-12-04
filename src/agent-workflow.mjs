@@ -17,7 +17,7 @@ export const workflow = {
   roles: { ...exampleTools, offline_replay: replayOfflineSearch },
   stages: [({ tasks, offlineReplay }) => [
     ...tasks.map(({ id, tool, input }, index) => ({ id: "task-" + index, key: "task-" + id, role: tool, input })),
-    ...(offlineReplay ? [{ id: "offline-replay", key: "offline-replay", role: "offline_replay", input: null }] : []),
+    ...(offlineReplay ? [{ id: "offline-replay", role: "offline_replay", input: null }] : []),
   ]],
   finish({ tasks }, outcomes) {
     const batch = tasks.map(({ id, tool }, index) => {
