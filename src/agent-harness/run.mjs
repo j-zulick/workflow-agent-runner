@@ -44,7 +44,7 @@ function validateStage(tasks, roles, seen) {
 }
 
 export async function runWorkflow(workflow, request, options = {}) {
-  const { chooseOrder, signal: externalSignal, workerTimeoutMs = 5000 } = options;
+  const { chooseOrder, signal: externalSignal, workerTimeoutMs = 5000, store } = options;
   if (!isObject(request)) throw new TypeError("Supply a JSON input object");
   if (!Number.isInteger(workerTimeoutMs) || workerTimeoutMs < 1 || workerTimeoutMs > 5000) {
     throw new TypeError("Invalid worker timeout");
@@ -53,6 +53,7 @@ export async function runWorkflow(workflow, request, options = {}) {
   const input = workflow.prepare ? workflow.prepare(request) : request;
   const stages = workflow.stages;
   if (stages.length > STAGE_LIMIT) throw new TypeError("Workflow exceeds its stage limit");
+  const runId = randomUUID();
   const deadline = AbortSignal.timeout(45_000);
   const signal = externalSignal ? AbortSignal.any([externalSignal, deadline]) : deadline;
   const trace = [];
@@ -77,14 +78,18 @@ export async function runWorkflow(workflow, request, options = {}) {
     for (let offset = 0; offset < order.length; offset += WORKER_LIMIT) {
       await Promise.all(order.slice(offset, offset + WORKER_LIMIT).map(async id => {
         const task = byId.get(id);
-        const result = await runWorker(task, signal, workerTimeoutMs);
+        const compute = () => runWorker(task, signal, workerTimeoutMs);
+        const result = store && task.key
+          ? await store.settle({ key: task.key ?? task.id, role: task.role, input: task.input, runId, compute })
+          : await compute();
         outcomes.set(id, result);
       }));
     }
     for (const id of order) {
-      const { state, reason, sha256 } = outcomes.get(id);
+      const { state, reason, sha256, conflict, store: saved } = outcomes.get(id);
       trace.push({ stage: index + 1, id, role: byId.get(id).role, state,
-        ...(state === "completed" ? { output_sha256: sha256 } : { reason }) });
+        ...(state === "completed" ? { output_sha256: sha256 } : { reason }),
+        ...(conflict && { conflict }), ...(saved && { store: saved }) });
     }
     if (!workflow.allowPartial && trace.some(row => row.state === "held")) { blocked = true; break; }
   }
@@ -92,7 +97,7 @@ export async function runWorkflow(workflow, request, options = {}) {
   return {
     schema: "portfolio-agent-run/1",
     workflow: workflow.name,
-    run_id: randomUUID(),
+    run_id: runId,
     input_sha256: inputSha,
     status: result === null ? "held" : result.status ?? "completed",
     planning: decisions,
