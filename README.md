@@ -35,6 +35,33 @@ Supply `{ "tasks": [{ "id": "...", "tool": "...", "input": {} }], "offlineReplay
 - Batch status is `completed` when all tasks return complete results, `partial` when a task is held or partially complete alongside usable results, and `held` when every task is held. Task outcomes retain their own domain statuses. A completed audit can still return `review_required`.
 - Set `offlineReplay: true` to check ten fixture queries in normal and unavailable-primary modes, with twenty outcomes, source hashes, and quote offsets. Replay appears separately and a successful replay leaves an all-held batch held. A replay failure makes an otherwise completed run partial.
 
+## Restart recovery
+
+Add `--state DIR` to a CLI run to keep each completed task's output in a local state directory. Without `--state`, runs save nothing and return the same receipt as before.
+
+Each task ID is bound to a digest of its tool and input and to the SHA-256 of the saved artifact bytes. The runner creates the binding (`tasks/`), the artifact (`artifacts/`) and the acknowledgment (`acks/`) once each with an atomic exclusive link. A retry or a competing worker with the same input reuses the saved bytes and never writes a second artifact or acknowledgment.
+
+| Situation on retry | Task result |
+| --- | --- |
+| Artifact saved, acknowledgment lost | `completed`, `store.action: "resumed"`, the exact saved bytes are acknowledged once |
+| Artifact and acknowledgment saved | `completed`, `store.action: "reused"`, nothing written |
+| Same task ID, edited input | `held`, reason `task_conflict` with both input digests; the previous record is kept |
+| Saved artifact bytes replaced | `held`, reason `artifact_mismatch`; no new acknowledgment |
+
+Held tasks do not change their completed siblings. Tasks held by their own tool, such as the demo's `invalid_input`, are not saved and run again.
+
+Replay an interruption between the artifact write and its acknowledgment:
+
+```sh
+state="$(mktemp -d)"
+npm run agent --silent -- --state "$state" --failpoint after-artifact-write:article-audit   # killed after the write; exit 137
+ls "$state/artifacts" "$state/acks"   # article-audit has an artifact and no acknowledgment
+npm run agent --silent -- --state "$state" | jq -c '[.status, [.trace[] | .store.action]]'
+# ["partial",["resumed","resumed","resumed",null]] (or "written" for tasks the interrupted run never reached)
+```
+
+`npm test` covers the interruption, two competing processes on one state directory, edited input and replaced bytes. MCP keeps its existing `run_workflow_batch` contract and does not save state.
+
 ## MCP
 
 Start the local stdio server with `npm run mcp --silent` or configure a client to launch `node /absolute/path/to/tools/agent.mjs --mcp`. Discover and call `run_workflow_batch`. Omit its arguments for the same demo or pass a batch in the `input` argument. MCP uses the keyless coordinator.

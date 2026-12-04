@@ -16,15 +16,15 @@ export const workflow = {
   allowPartial: true,
   roles: { ...exampleTools, offline_replay: replayOfflineSearch },
   stages: [({ tasks, offlineReplay }) => [
-    ...tasks.map(({ tool, input }, index) => ({ id: "task-" + index, role: tool, input })),
-    ...(offlineReplay ? [{ id: "offline-replay", role: "offline_replay", input: null }] : []),
+    ...tasks.map(({ id, tool, input }, index) => ({ id: "task-" + index, key: "task-" + id, role: tool, input })),
+    ...(offlineReplay ? [{ id: "offline-replay", key: "offline-replay", role: "offline_replay", input: null }] : []),
   ]],
   finish({ tasks }, outcomes) {
     const batch = tasks.map(({ id, tool }, index) => {
       const outcome = outcomes.get("task-" + index);
       return outcome.state === "completed"
         ? { id, tool, status: outcome.output?.status ?? "completed", output: outcome.output }
-        : { id, tool, status: "held", reason: outcome.reason };
+        : { id, tool, status: "held", reason: outcome.reason, ...(outcome.conflict && { conflict: outcome.conflict }) };
     });
     const replay = outcomes.get("offline-replay");
     const status = batchStatus(batch);
