@@ -1,0 +1,10 @@
+{
+  "type": "Car",
+  "title": "2024 Toyota Land Cruiser model reference",
+  "description": "Model reference without inventory, pricing or availability.",
+  "url": "https://editorial.example/models/2024-land-cruiser",
+  "make": "Toyota",
+  "model": "Land Cruiser",
+  "model_year": 2024,
+  "market": "us"
+}

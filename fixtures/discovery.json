@@ -1,0 +1,16 @@
+{
+  "scope": "atlas-2025",
+  "host": "docs.example",
+  "maximum": 4,
+  "input": [
+    {
+      "url": "https://docs.example/inspection"
+    },
+    {
+      "url": "https://docs.example/inspection?utm_source=seed"
+    },
+    {
+      "url": "https://docs.example/maintenance"
+    }
+  ]
+}

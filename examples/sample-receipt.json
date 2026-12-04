@@ -1,0 +1,235 @@
+{
+  "schema": "portfolio-agent-run/1",
+  "workflow": "workflow-agent-runner",
+  "run_id": "d4a804d1-358d-40f1-ad24-d7fcb6544326",
+  "input_sha256": "377cca4663403fdf7336e987cdfdc92fdd9e64e70e8a0f17c4e2dbbe28fca998",
+  "status": "partial",
+  "planning": [
+    {
+      "stage": 1,
+      "order": [
+        "task-0",
+        "task-1",
+        "task-2",
+        "task-3"
+      ],
+      "source": "code"
+    }
+  ],
+  "trace": [
+    {
+      "stage": 1,
+      "id": "task-0",
+      "role": "vehicle-chat",
+      "state": "completed",
+      "output_sha256": "12bc8ab097008dd90f70007cac78a2a32489f3bf6a0cc223018d4b432be2c0e2"
+    },
+    {
+      "stage": 1,
+      "id": "task-1",
+      "role": "structured-data",
+      "state": "completed",
+      "output_sha256": "1628d39451dbeab9613382f3fd14b1b24d62c0cb6f269c5d0578987ccb8743a8"
+    },
+    {
+      "stage": 1,
+      "id": "task-2",
+      "role": "editorial-review",
+      "state": "completed",
+      "output_sha256": "32e83f4c744ca5c9dcce8875a597c4f9a0d421c653467602b02bb2bc033f6392"
+    },
+    {
+      "stage": 1,
+      "id": "task-3",
+      "role": "structured-data",
+      "state": "held",
+      "reason": "invalid_input"
+    }
+  ],
+  "result": {
+    "status": "partial",
+    "outcomes": [
+      {
+        "id": "land-cruiser",
+        "tool": "vehicle-chat",
+        "status": "supported",
+        "output": {
+          "status": "supported",
+          "market": "us",
+          "output": "Toyota offered height control as factory equipment in selected U.S. 2006 Land Cruiser option packages. That model-year listing does not establish what is fitted to an individual vehicle. [Source: https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf]\n\nFor AHC-equipped 2006 Land Cruisers, Toyota describes three selectable heights: high (HI), normal (N), and low (LO). [Source: https://manuals.plus/m/62b52b44cc218e46208a86142fcd3ad15bb08b54329e818890d829c6264e8c8f.pdf]\n\nToyota lists AHC as an option for the U.S. 2007 Land Cruiser, paired with Adaptive Variable Suspension and automatic load leveling. Check individual vehicle equipment separately. [Source: https://xr793.com/wp-content/uploads/2025/02/2007-Toyota-Land-Cruiser-Specs.pdf]\n\nFor AHC-equipped 2007 Land Cruisers, Toyota identifies high (HI), normal (N), and low (LO) as the three driver-selectable height modes. [Source: https://assets.sia.toyota.com/publications/en/om-s/OM60C79U/pdf/OM60C79U.pdf]",
+          "citations": [
+            {
+              "id": "lc-2006-ahc-availability",
+              "year": 2006,
+              "topic": "ahc_availability",
+              "title": "Toyota U.S. 2006 Land Cruiser eBrochure",
+              "url": "https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf",
+              "summary": "Toyota offered height control as factory equipment in selected U.S. 2006 Land Cruiser option packages. That model-year listing does not establish what is fitted to an individual vehicle.",
+              "basis": "curated_source_summary",
+              "locator": "Options and packages, p. 5"
+            },
+            {
+              "id": "lc-2006-ahc-modes",
+              "year": 2006,
+              "topic": "ahc_modes",
+              "title": "Toyota 2006 Land Cruiser Owner’s Manual (OM60B63U)",
+              "url": "https://manuals.plus/m/62b52b44cc218e46208a86142fcd3ad15bb08b54329e818890d829c6264e8c8f.pdf",
+              "summary": "For AHC-equipped 2006 Land Cruisers, Toyota describes three selectable heights: high (HI), normal (N), and low (LO).",
+              "basis": "curated_source_summary",
+              "locator": "Active height control suspension, Vehicle height modes"
+            },
+            {
+              "id": "lc-2007-ahc-availability",
+              "year": 2007,
+              "topic": "ahc_availability",
+              "title": "Toyota U.S. 2007 Land Cruiser eBrochure",
+              "url": "https://xr793.com/wp-content/uploads/2025/02/2007-Toyota-Land-Cruiser-Specs.pdf",
+              "summary": "Toyota lists AHC as an option for the U.S. 2007 Land Cruiser, paired with Adaptive Variable Suspension and automatic load leveling. Check individual vehicle equipment separately.",
+              "basis": "curated_source_summary",
+              "locator": "Options, p. 6"
+            },
+            {
+              "id": "lc-2007-ahc-modes",
+              "year": 2007,
+              "topic": "ahc_modes",
+              "title": "Toyota 2007 Land Cruiser Owner’s Manual (OM60C79U)",
+              "url": "https://assets.sia.toyota.com/publications/en/om-s/OM60C79U/pdf/OM60C79U.pdf",
+              "summary": "For AHC-equipped 2007 Land Cruisers, Toyota identifies high (HI), normal (N), and low (LO) as the three driver-selectable height modes.",
+              "basis": "curated_source_summary",
+              "locator": "Active height control suspension, Vehicle height modes"
+            }
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "article-audit",
+        "tool": "structured-data",
+        "status": "review_required",
+        "output": {
+          "status": "review_required",
+          "differences": [
+            "headline"
+          ],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "editorial",
+        "tool": "editorial-review",
+        "status": "ready_for_review",
+        "output": {
+          "status": "ready_for_review",
+          "findings": {
+            "status": "compared",
+            "organic": {
+              "status": "compared",
+              "before": "2026-11-24T12:00:00.000Z",
+              "after": "2026-11-25T12:00:00.000Z",
+              "changes": [
+                {
+                  "type": "moved",
+                  "url": "https://search.example/b",
+                  "before": 2,
+                  "after": 1
+                },
+                {
+                  "type": "entered",
+                  "url": "https://search.example/a-v2",
+                  "after": 2
+                },
+                {
+                  "type": "left",
+                  "url": "https://search.example/a",
+                  "before": 1
+                }
+              ]
+            },
+            "before": {
+              "state": "observed",
+              "links": [
+                "https://search.example/a"
+              ],
+              "related": [
+                "cargo storage"
+              ],
+              "questions": []
+            },
+            "after": {
+              "state": "observed",
+              "links": [
+                "https://search.example/b"
+              ],
+              "related": [],
+              "questions": [
+                "What is a cargo panel?"
+              ]
+            },
+            "citations_added": [
+              "https://search.example/b"
+            ],
+            "citations_removed": [
+              "https://search.example/a"
+            ]
+          },
+          "proposal": {
+            "artifact": "editorial_brief",
+            "revision": "r1",
+            "title": "Inspection reference refresh",
+            "sections": [
+              {
+                "heading": "Inspection",
+                "status": "supported_passage",
+                "citations": [
+                  {
+                    "id": "inspection",
+                    "key": "sample-manual/atlas-2025/inspection",
+                    "source_id": "sample-manual",
+                    "title": "inspection",
+                    "url": "https://docs.example/inspection",
+                    "observed_at": "2026-11-24T12:00:00.000Z",
+                    "quote": "Inspect the mirror fasteners after removing the storage cover.",
+                    "start": 0,
+                    "end": 62,
+                    "score": 3
+                  }
+                ],
+                "proposed_text": "Inspect the mirror fasteners after removing the storage cover."
+              }
+            ],
+            "schema": {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              "@id": "https://editorial.example/inspection#main",
+              "url": "https://editorial.example/inspection",
+              "headline": "A fictional vehicle inspection walkthrough",
+              "description": "Example page for evidence review and JSON-LD.",
+              "datePublished": "2026-11-25T15:00:00.000Z",
+              "dateModified": "2026-11-25T15:00:00.000Z",
+              "author": {
+                "@type": "Organization",
+                "name": "Example Editorial",
+                "url": "https://editorial.example/about"
+              },
+              "image": [
+                "https://editorial.example/image.jpg"
+              ],
+              "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://editorial.example/inspection"
+              }
+            },
+            "status": "ready_for_review"
+          }
+        }
+      },
+      {
+        "id": "missing-page-title",
+        "tool": "structured-data",
+        "status": "held",
+        "reason": "invalid_input"
+      }
+    ]
+  },
+  "result_sha256": "856c5a841c803365797f6e12e48c4a62f88083e541c2cb21d1e26d2e90c55c1f"
+}

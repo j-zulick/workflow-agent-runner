@@ -1,0 +1,81 @@
+{
+  "market": "us",
+  "records": [
+    {
+      "id": "lc-2006-ahc-availability",
+      "year": 2006,
+      "topic": "ahc_availability",
+      "text": "Toyota offered height control as factory equipment in selected U.S. 2006 Land Cruiser option packages. That model-year listing does not establish what is fitted to an individual vehicle.",
+      "title": "Toyota U.S. 2006 Land Cruiser eBrochure",
+      "url": "https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf",
+      "locator": "Options and packages, p. 5"
+    },
+    {
+      "id": "lc-2006-ahc-modes",
+      "year": 2006,
+      "topic": "ahc_modes",
+      "text": "For AHC-equipped 2006 Land Cruisers, Toyota describes three selectable heights: high (HI), normal (N), and low (LO).",
+      "title": "Toyota 2006 Land Cruiser Owner’s Manual (OM60B63U)",
+      "url": "https://manuals.plus/m/62b52b44cc218e46208a86142fcd3ad15bb08b54329e818890d829c6264e8c8f.pdf",
+      "locator": "Active height control suspension, Vehicle height modes"
+    },
+    {
+      "id": "lc-2007-ahc-availability",
+      "year": 2007,
+      "topic": "ahc_availability",
+      "text": "Toyota lists AHC as an option for the U.S. 2007 Land Cruiser, paired with Adaptive Variable Suspension and automatic load leveling. Check individual vehicle equipment separately.",
+      "title": "Toyota U.S. 2007 Land Cruiser eBrochure",
+      "url": "https://xr793.com/wp-content/uploads/2025/02/2007-Toyota-Land-Cruiser-Specs.pdf",
+      "locator": "Options, p. 6"
+    },
+    {
+      "id": "lc-2007-ahc-modes",
+      "year": 2007,
+      "topic": "ahc_modes",
+      "text": "For AHC-equipped 2007 Land Cruisers, Toyota identifies high (HI), normal (N), and low (LO) as the three driver-selectable height modes.",
+      "title": "Toyota 2007 Land Cruiser Owner’s Manual (OM60C79U)",
+      "url": "https://assets.sia.toyota.com/publications/en/om-s/OM60C79U/pdf/OM60C79U.pdf",
+      "locator": "Active height control suspension, Vehicle height modes"
+    },
+    {
+      "id": "lc-2021-seating",
+      "year": 2021,
+      "topic": "seating",
+      "text": "For the U.S. 2021 model year, Toyota added an optional third row to the Land Cruiser Heritage Edition. The 2020 Heritage Edition had only a two-row configuration.",
+      "title": "Toyota Land Cruiser Defines and Refines 65 Years of Brand Heritage",
+      "url": "https://pressroom.toyota.com/toyota-land-cruiser-defines-and-refines-65-years-of-brand-heritage/"
+    },
+    {
+      "id": "lc-2024-series",
+      "year": 2024,
+      "topic": "series",
+      "text": "Toyota identifies the redesigned U.S. 2024 Land Cruiser as the 250 series.",
+      "title": "The Evolution of a Legend: The All-New 2024 Land Cruiser",
+      "url": "https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"
+    },
+    {
+      "id": "lc-2024-powertrain",
+      "year": 2024,
+      "topic": "powertrain",
+      "text": "The U.S. 2024 Land Cruiser uses Toyota's turbocharged i-FORCE MAX hybrid system and full-time four-wheel drive.",
+      "title": "The Evolution of a Legend: The All-New 2024 Land Cruiser",
+      "url": "https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"
+    },
+    {
+      "id": "lc-2024-name",
+      "year": 2024,
+      "topic": "grades",
+      "text": "Toyota used 1958 as a grade name for the U.S. 2024 Land Cruiser.",
+      "title": "The Evolution of a Legend: The All-New 2024 Land Cruiser",
+      "url": "https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"
+    },
+    {
+      "id": "lc-2025-series",
+      "year": 2025,
+      "topic": "series",
+      "text": "Toyota describes the U.S. 2025 Land Cruiser as the second model year of the 250-series redesign.",
+      "title": "2025 Toyota Land Cruiser",
+      "url": "https://pressroom.toyota.com/vehicle/2025-toyota-land-cruiser/"
+    }
+  ]
+}

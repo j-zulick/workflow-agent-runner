@@ -1,0 +1,118 @@
+[
+  {
+    "id": "q1",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "inspection",
+      "question": "inspect mirror fasteners"
+    },
+    "expected": {
+      "status": "supported_passage",
+      "id": "inspection"
+    }
+  },
+  {
+    "id": "q2",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "signals",
+      "question": "amber test lamp transport mode"
+    },
+    "expected": {
+      "status": "supported_passage",
+      "id": "lights"
+    }
+  },
+  {
+    "id": "q3",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "maintenance",
+      "question": "replace blue air filter"
+    },
+    "expected": {
+      "status": "supported_passage",
+      "id": "filter"
+    }
+  },
+  {
+    "id": "q4",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "storage",
+      "question": "secure cargo panel fasteners"
+    },
+    "expected": {
+      "status": "supported_passage",
+      "id": "cargo"
+    }
+  },
+  {
+    "id": "q5",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "electrical",
+      "question": "battery disconnect switch"
+    },
+    "expected": {
+      "status": "supported_passage",
+      "id": "battery"
+    }
+  },
+  {
+    "id": "q6",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "documentation",
+      "question": "inspection label vehicle series"
+    },
+    "expected": {
+      "status": "supported_passage",
+      "id": "labels"
+    }
+  },
+  {
+    "id": "q7",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "wheels",
+      "question": "winter wheel torque"
+    },
+    "expected": {
+      "status": "insufficient_evidence"
+    }
+  },
+  {
+    "id": "q8",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "inspection",
+      "question": "measure engine coolant pressure"
+    },
+    "expected": {
+      "status": "insufficient_evidence"
+    }
+  },
+  {
+    "id": "q9",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "bracket",
+      "question": "bracket marker face test panel"
+    },
+    "expected": {
+      "status": "ambiguous"
+    }
+  },
+  {
+    "id": "q10",
+    "request": {
+      "scope": "atlas-2025",
+      "topic": "bracket",
+      "question": "which test panel for bracket marker"
+    },
+    "expected": {
+      "status": "ambiguous"
+    }
+  }
+]

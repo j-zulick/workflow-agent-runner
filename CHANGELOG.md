@@ -1,0 +1,6 @@
+# 0.2.0
+
+- Run a keyless local batch with a 2006–2007 Toyota Land Cruiser AHC evidence lookup, an Article JSON-LD audit, and an editorial review. The sample receipt includes three completed workers and a held task with an empty title.
+- Report completed, partial, and held batches with task outcomes and reasons. The legacy supervisor keeps its original status field and adds `batch_status`.
+- Validate up to twelve tasks and run up to four local workers at once across eight registered task types. Replay ten evidence queries in two modes for twenty fixture outcomes.
+- Discover and call `run_workflow_batch` over local MCP. The original MCP tools and fixture scripts remain available.
