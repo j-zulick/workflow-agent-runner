@@ -1,0 +1,14 @@
+{
+  "schema": "fixture-source-hashes/1",
+  "hashes": {
+    "sample-manual/atlas-2025/inspection": "a81bf8f539dcf892e333aa1c659e3e749d2e0afc97d1ad1e4e25a0e2338cb433",
+    "sample-manual/atlas-2025/lights": "0e89045020889fcae69e4798acffb5bfe9018c67db4c0ef262638dc09c53ffe8",
+    "sample-manual/atlas-2025/filter": "e8cdf92be63ba06dbe63d8a8ab01287b60cf705a9b4ca769673d456a57592f9c",
+    "sample-manual/atlas-2025/cargo": "e5bf72e36d8610d8a1ba47591221487fcafa61fd2d3db182e582f2248fa99489",
+    "sample-manual/atlas-2025/battery": "ec11f454b339db26097a1dd38383d0fd2d2ca4c784ed2b7dcfda355806a20b9b",
+    "sample-manual/atlas-2025/labels": "3ea40fe1972f84b7d844fd8cbd79ad1893cc8d0965bfbd4189142df3c679b2f7",
+    "sample-manual/atlas-2025/tie-a": "33d1141d5b3f41bceceb4d6fba6767f75348038a080da1b38bbc5b2ad27dd489",
+    "sample-manual/atlas-2025/tie-b": "fffaf1db8695084e2cfbaeb97c9c1deea9da6dafa1a7194a176054ec5e8d452e",
+    "sample-manual/atlas-2024/wrong-model": "d7f50135e8c4765811d0fd484384b82c7cced0f739deae9e28ee50dbcd42f6d8"
+  }
+}

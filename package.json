@@ -1,0 +1,18 @@
+{
+  "name": "workflow-agent-runner",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node tools/suite.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test",
+    "fallback": "node tools/demo.mjs",
+    "mcp": "node tools/agent.mjs --mcp",
+    "agent": "node tools/agent.mjs",
+    "mcp:legacy": "node tools/mcp.mjs"
+  }
+}

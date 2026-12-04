@@ -1,0 +1,15 @@
+{
+  "type": "Article",
+  "title": "A fictional vehicle inspection walkthrough",
+  "description": "Example page for evidence review and JSON-LD.",
+  "url": "https://editorial.example/inspection",
+  "published_at": "2026-11-25T15:00:00Z",
+  "author": {
+    "type": "Organization",
+    "name": "Example Editorial",
+    "url": "https://editorial.example/about"
+  },
+  "images": [
+    "https://editorial.example/image.jpg"
+  ]
+}

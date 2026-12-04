@@ -1,0 +1,126 @@
+{
+  "revision": "r1",
+  "recipient": "Editorial reviewer",
+  "subject": "A source for the inspection reference",
+  "evidence": {
+    "scope": "atlas-2025",
+    "topic": "inspection",
+    "question": "inspect mirror fasteners",
+    "feeds": [
+      {
+        "schema": "evidence-feed/1",
+        "source_id": "sample-manual",
+        "records": [
+          {
+            "id": "inspection",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "inspection",
+            "text": "Inspect the mirror fasteners after removing the storage cover.\nConfirm the mirror alignment using the test marker.",
+            "url": "https://docs.example/inspection",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "inspection"
+            ]
+          },
+          {
+            "id": "lights",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "lights",
+            "text": "An amber test lamp indicates that transport mode is enabled.",
+            "url": "https://docs.example/lights",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "signals"
+            ]
+          },
+          {
+            "id": "filter",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "filter",
+            "text": "Replace the blue air filter at the demonstration service interval.",
+            "url": "https://docs.example/filter",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "maintenance"
+            ]
+          },
+          {
+            "id": "cargo",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "cargo",
+            "text": "Secure the cargo panel using two red fasteners.",
+            "url": "https://docs.example/cargo",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "storage"
+            ]
+          },
+          {
+            "id": "battery",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "battery",
+            "text": "The training battery disconnect switch is behind the access panel.",
+            "url": "https://docs.example/battery",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "electrical"
+            ]
+          },
+          {
+            "id": "labels",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "labels",
+            "text": "The inspection label lists the fictional vehicle series and its build number.",
+            "url": "https://docs.example/labels",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "documentation"
+            ]
+          },
+          {
+            "id": "tie-a",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "tie a",
+            "text": "The bracket marker should face the white test panel.",
+            "url": "https://docs.example/tie-a",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "bracket"
+            ]
+          },
+          {
+            "id": "tie-b",
+            "scope": "atlas-2025",
+            "kind": "reference",
+            "title": "tie b",
+            "text": "The bracket marker should face the yellow test panel.",
+            "url": "https://docs.example/tie-b",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "bracket"
+            ]
+          },
+          {
+            "id": "wrong-model",
+            "scope": "atlas-2024",
+            "kind": "reference",
+            "title": "wrong model",
+            "text": "Inspect the mirror fasteners after removing the storage cover.",
+            "url": "https://docs.example/wrong-model",
+            "observed_at": "2026-11-24T12:00:00Z",
+            "topics": [
+              "inspection"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
