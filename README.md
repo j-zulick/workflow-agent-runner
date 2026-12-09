@@ -49,10 +49,10 @@ Each task ID is bound to a digest of its tool and input and to the SHA-256 of th
 | Artifact and acknowledgment saved | `completed`, `store.action: "reused"`, nothing written |
 | Same task ID, edited input | `held`, reason `task_conflict` with both input digests; the previous record is kept |
 | Saved artifact bytes replaced | `held`, reason `artifact_mismatch`; no new acknowledgment |
-| Binding or acknowledgment file unreadable, such as empty after power loss | `held`, reason `state_corrupt`; the file is left for inspection |
+| Binding or acknowledgment file does not parse, such as empty after power loss | `held`, reason `state_corrupt`; the file is left for inspection |
 | A task's state files cannot be read or written during the run | `held`, reason `state_unavailable` |
 
-If `DIR` cannot be opened as a directory at startup, for example because it is a regular file or cannot be created, the run stops before any task: exit 2, the error on stderr, and no receipt.
+If `DIR` or its `tasks/`, `artifacts/`, `acks/` and `tmp/` subdirectories cannot be created at startup, for example because `DIR` is a regular file or a new directory you cannot write to, the run stops before any task: exit 2, the error on stderr, and no receipt.
 
 Held tasks do not change their completed siblings. Tasks held by their own tool, such as the demo's `invalid_input` or a task with no `input`, are not saved and run again with the same result as without `--state`. The `offlineReplay` check is never saved and runs its ten fixture queries on every run. Staging files left in `tmp/` by an interrupted process are never read and can be deleted while no run is active.
 
