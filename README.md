@@ -37,6 +37,8 @@ Supply `{ "tasks": [{ "id": "...", "tool": "...", "input": {} }], "offlineReplay
 
 ## Restart recovery
 
+Restart recovery is on `main` after v0.2.0. The v0.2.0 release archive runs the batch demo above and rejects `--state` as an unknown option; use a checkout of `main` for the steps below.
+
 Add `--state DIR` to a CLI run to keep each completed task's output in a local state directory. Without `--state`, runs save nothing and return the same receipt as before.
 
 Each task ID is bound to a digest of its tool and input and to the SHA-256 of the saved artifact bytes. The runner creates the binding (`tasks/`), the artifact (`artifacts/`) and the acknowledgment (`acks/`) once each with an atomic exclusive link. A retry or a competing worker with the same input reuses the saved bytes and never writes a second artifact or acknowledgment.
@@ -48,7 +50,9 @@ Each task ID is bound to a digest of its tool and input and to the SHA-256 of th
 | Same task ID, edited input | `held`, reason `task_conflict` with both input digests; the previous record is kept |
 | Saved artifact bytes replaced | `held`, reason `artifact_mismatch`; no new acknowledgment |
 | Binding or acknowledgment file unreadable, such as empty after power loss | `held`, reason `state_corrupt`; the file is left for inspection |
-| State directory cannot be read or written | `held`, reason `state_unavailable` |
+| A task's state files cannot be read or written during the run | `held`, reason `state_unavailable` |
+
+If `DIR` cannot be opened as a directory at startup, for example because it is a regular file or cannot be created, the run stops before any task: exit 2, the error on stderr, and no receipt.
 
 Held tasks do not change their completed siblings. Tasks held by their own tool, such as the demo's `invalid_input` or a task with no `input`, are not saved and run again with the same result as without `--state`. The `offlineReplay` check is never saved and runs its ten fixture queries on every run. Staging files left in `tmp/` by an interrupted process are never read and can be deleted while no run is active.
 
