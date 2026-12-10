@@ -3,8 +3,10 @@ set -euo pipefail
 
 repo=$GITHUB_REPOSITORY
 sha=$GITHUB_SHA
-tag=v0.2.0
-archive=workflow-agent-runner-0.2.0.tar.gz
+version=$(node -p 'require("./package.json").version')
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+tag=v$version
+archive=workflow-agent-runner-$version.tar.gz
 receipt=verification-receipt.json
 files=("$archive" "$receipt" SHA256SUMS)
 expected_assets=$(printf '%s\n' "${files[@]}" | jq -R . | jq -sc sort)
@@ -52,7 +54,12 @@ releases=$(gh api --paginate "repos/$repo/releases" |
 if [[ "$(jq length <<< "$releases")" == 0 ]]; then
   existing_tag=$(git ls-remote origin "refs/tags/$tag")
   test -z "$existing_tag"
-  gh release create "$tag" --repo "$repo" --target "$sha" --title "$tag" --draft --notes-file CHANGELOG.md
+  awk -v version="$version" '
+    /^# / { if (found) exit; found = ($0 == "# " version) }
+    found { print }
+  ' CHANGELOG.md > "$scratch/notes.md"
+  test -s "$scratch/notes.md"
+  gh release create "$tag" --repo "$repo" --target "$sha" --title "$tag" --draft --notes-file "$scratch/notes.md"
 else
   test "$(jq length <<< "$releases")" = 1
 fi
