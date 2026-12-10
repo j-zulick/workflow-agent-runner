@@ -1,3 +1,8 @@
+# 0.2.1
+
+- Resume a batch after an interruption by reusing verified task artifacts already saved to the state directory. A retry checks the task input and artifact bytes before reusing them.
+- Report recovered, pending, held, and failed tasks in the restart walkthrough. Check receipt and artifact hashes when replaying the demo.
+
 # 0.2.0
 
 - Run a keyless local batch with a 2006–2007 Toyota Land Cruiser AHC evidence lookup, an Article JSON-LD audit, and an editorial review. The sample receipt includes three completed workers and a held task with an empty title.
