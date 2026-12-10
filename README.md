@@ -37,7 +37,7 @@ Supply `{ "tasks": [{ "id": "...", "tool": "...", "input": {} }], "offlineReplay
 
 ## Restart recovery
 
-Restart recovery is on `main` after v0.2.0. The v0.2.0 release archive runs the batch demo above and rejects `--state` as an unknown option; use a checkout of `main` for the steps below.
+Use the v0.2.1 release archive or a checkout of `main` for the steps below. The v0.2.0 archive supports the keyless batch demo above.
 
 Add `--state DIR` to a CLI run to keep each completed task's output in a local state directory. Without `--state`, runs save nothing and return the same receipt as before.
 

@@ -1,6 +1,6 @@
 # 0.2.1
 
-- Resume a batch after an interruption by reusing verified task artifacts already saved to the state directory. A saved report is reused only when it matches the original input.
+- Resume a batch after an interruption by reusing verified task artifacts already saved to the state directory. A retry checks the task input and artifact bytes before reusing them.
 - Report recovered, pending, held, and failed tasks in the restart walkthrough. Check receipt and artifact hashes when replaying the demo.
 
 # 0.2.0
