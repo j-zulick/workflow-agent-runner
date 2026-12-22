@@ -1,3 +1,7 @@
+# Unreleased
+
+- Report the released version over MCP. The v0.2.1 server identifies itself as 0.2.0.
+
 # 0.2.1
 
 - Resume a batch after an interruption by reusing verified task artifacts already saved to the state directory. A retry checks the task input and artifact bytes before reusing them.

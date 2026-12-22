@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
@@ -99,4 +100,16 @@ test("pre-2026 MCP clients can still initialize and list the local tool", () => 
   assert.equal(handshake.result.protocolVersion, "2025-11-25");
   assert.equal(list.result.tools[0].name, workflow.toolName);
   assert.equal(list.result.resultType, undefined);
+});
+
+test("MCP reports the version in package.json", async () => {
+  const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+  const messages = [
+    { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {} } },
+    { jsonrpc: "2.0", id: 2, method: "server/discover" },
+  ].map(message => JSON.stringify(message)).join("\n") + "\n";
+  const output = execFileSync(process.execPath, ["tools/agent.mjs", "--mcp"], { input: messages, encoding: "utf8", timeout: 8000 });
+  const [initialized, discovered] = output.trim().split("\n").map(line => JSON.parse(line).result);
+  assert.equal(initialized.serverInfo.version, version);
+  assert.equal(discovered._meta["io.modelcontextprotocol/serverInfo"].version, version);
 });

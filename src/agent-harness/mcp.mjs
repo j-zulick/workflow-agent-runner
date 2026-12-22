@@ -1,6 +1,7 @@
 import { stdin, stdout } from "node:process";
 import { INPUT_LIMIT, isObject } from "./json.mjs";
 import { runWorkflow } from "./run.mjs";
+import metadata from "../../package.json" with { type: "json" };
 
 const modern = "2026-07-28";
 const legacy = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -28,7 +29,7 @@ async function* readLines(stream) {
 }
 
 export async function serveMcp(workflow) {
-  const serverInfo = { name: workflow.name, version: "0.2.0" };
+  const serverInfo = { name: workflow.name, version: metadata.version };
   const capabilities = { tools: {} };
   const tool = {
     name: workflow.toolName,
