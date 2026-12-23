@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import test from "node:test";
@@ -39,7 +40,8 @@ test("a subprocess MCP exchange lists both tools and returns source-backed outpu
   const reply = spawnSync(process.execPath, ["tools/mcp.mjs"], { input: messages, encoding: "utf8", timeout: 8000 });
   assert.equal(reply.status, 0, reply.stderr);
   const lines = reply.stdout.trim().split("\n").map(JSON.parse);
-  assert.equal(lines[0].result.serverInfo.version, "0.1.0");
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(lines[0].result.serverInfo.version, version);
   assert.deepEqual(lines[1].result.tools.map(tool => tool.name), ["land_cruiser_reference", "workflow_fixture_report"]);
   const vehicle = JSON.parse(lines[2].result.content[0].text);
   assert.equal(vehicle.status, "supported");

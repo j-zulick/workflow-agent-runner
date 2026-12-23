@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import process from "node:process";
 import { sampleTasks, runExamples } from "./examples-suite.mjs";
 
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const versions = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const definitions = [
   { name: "land_cruiser_reference", description: "Read the curated U.S. Land Cruiser reference collection, including 2006–2007 Active Height Control.",
@@ -43,7 +45,7 @@ function handle(message) {
     initialized = true;
     const requested = message.params?.protocolVersion;
     return { result: { protocolVersion: versions.includes(requested) ? requested : versions[0],
-      capabilities: { tools: {} }, serverInfo: { name: "workflow-agent-runner", version: "0.1.0" } } };
+      capabilities: { tools: {} }, serverInfo: { name: "workflow-agent-runner", version } } };
   }
   if (message.method === "ping") return { result: {} };
   if (!initialized) return rpcError(-32002, "Initialize first");
