@@ -1,6 +1,6 @@
-# Unreleased
+# 0.2.2
 
-- Report the released version over MCP. The v0.2.1 server identifies itself as 0.2.0, and the legacy server as 0.1.0.
+- Report the installed version over MCP. The v0.2.1 server identified itself as 0.2.0, and the legacy server as 0.1.0.
 
 # 0.2.1
 

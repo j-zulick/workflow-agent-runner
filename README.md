@@ -37,7 +37,7 @@ Supply `{ "tasks": [{ "id": "...", "tool": "...", "input": {} }], "offlineReplay
 
 ## Restart recovery
 
-Use the v0.2.1 release archive or a checkout of `main` for the steps below. The v0.2.0 archive supports the keyless batch demo above.
+Use the release archive for v0.2.1 or later, or a checkout of `main`, for the steps below. The v0.2.0 archive supports the keyless batch demo above.
 
 Add `--state DIR` to a CLI run to keep each completed task's output in a local state directory. Without `--state`, runs save nothing and return the same receipt as before.
 
